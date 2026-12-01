@@ -19,6 +19,21 @@ claude plugin marketplace add mixocreative/token-economy-delegation && claude pl
 
 </div>
 
+## Quick start for humans (no AI needed)
+
+- **Prerequisites:** Python 3.10 or newer, standard library only (3.13.7 here). Optional: Ollama, the Codex CLI.
+- **Install on this machine:** the one real folder is `S:\ai\skills\token-economy-delegation`, junctioned into
+  `~/.claude/skills`, `~/.codex/skills` and `~/.agents/skills` by `pwsh -File S:\ai\skills\skills-hub\hub.ps1 doctor -Fix`.
+  Do not copy it into an agent folder. The plugin and `git clone` routes below are for other machines.
+- **Build:** nothing to build.
+- **Run:** call the scripts directly, for example `python route.py --job list --files some.php` (who should do
+  this job) or `python detached.py start suite -- python -m pytest -q` (a long run outside the session).
+  `python route.py --status` and `python run.py --check` look at (and may start) a local Ollama, so they were
+  not run in this docs pass.
+- **Test:** `python -m unittest test_route` from this folder (3 tests, about a second; run here, passes).
+  `python -m pytest test_route.py` also works.
+- **Where to look first and how to change it:** see [`MAINTAINING.md`](MAINTAINING.md).
+
 ---
 
 Your agent reads a 2,000-line file to find twelve lines. It counts call sites by hand, summarises a log line by line, waits on a seven-hour test suite, then hits the usage limit and starts over. Most of that work needs no judgment at all, but it is all paid for at your most expensive model's price, out of your most limited resource: its context window.
@@ -233,6 +248,7 @@ On Windows use `mklink /J <link> <target>` in place of `ln -s`. Requirements: Py
 | `detached.py` | long runs outside the session: start / status / watch / stop / tail |
 | `ollama_review.py` | emergency first-pass review per changed file (never a verdict) |
 | `codex_audit.py` | kept for old prompts: same as `codex_run.py audit` |
+| `test_route.py` | unit tests for `route.py` (run with `python -m unittest test_route`) |
 | `routing.json` | optional: override which model families suit code / prose / Chinese |
 
 ## More skills by MixoCreative｜更多 MixoCreative 的 Skill
