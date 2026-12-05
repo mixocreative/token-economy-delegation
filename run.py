@@ -406,7 +406,7 @@ def verify(kind: str, answer: str, material: str, numbered: bool, args) -> tuple
             if not ok:
                 bad.append(line.strip()[:90])
         rate = grounded / len(items)
-        verdict = rate >= args.min_grounded
+        verdict = rate >= (args.min_grounded if args.min_grounded is not None else (0.9 if args.task == "summarize" else 1.0))
         msg = f"quotes {grounded}/{len(items)} grounded"
         if bad:
             msg += f"; first ungrounded: {bad[0]!r}"
@@ -611,7 +611,7 @@ def main() -> int:
     ap.add_argument("--count-regex", help="for --verify count: the regex whose matches in the input are the truth")
     ap.add_argument("--schema", help="JSON schema file: forces structured output and is checked")
     ap.add_argument("--number-lines", action="store_true", help="prefix input lines with 'N: ' so cited line numbers are checkable")
-    ap.add_argument("--min-grounded", type=float, default=1.0, help="share of cited lines that must exist verbatim (default all)")
+    ap.add_argument("--min-grounded", type=float, default=None, help="share of cited lines that must exist verbatim (default all; 0.9 for summarize, whose prose paraphrases)")
     ap.add_argument("--attempts", type=int, default=2, help="local models to try before ESCALATE")
     ap.add_argument("--agree", action="store_true", help="two different models must agree; output is their intersection")
     ap.add_argument("--min-agree", type=float, default=0.8)
